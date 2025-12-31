@@ -1,0 +1,102 @@
+<!DOCTYPE html><html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Pixel New Year 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+<style>
+:root{
+--bg:#ffd6e7;--panel:#fff7fb;--border:#ffb6d5;
+--p1:#ffc1dd;--p2:#c9f0ff;--p3:#fff0b8;--p4:#d0c9ff;--p5:#e7ffd6;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;font-family:'Press Start 2P',monospace;background:var(--bg);overflow:hidden}
+#app{height:100%;display:flex;align-items:center;justify-content:center}
+.panel{width:min(92vw,760px);height:min(92vh,560px);background:var(--panel);border:6px solid var(--border);padding:28px;position:relative;box-shadow:0 0 0 6px #fff inset}
+.center{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:22px}
+.hidden{display:none}
+.big{font-size:18px;line-height:1.6}
+.huge{font-size:28px}
+.small{font-size:12px;line-height:1.8}
+button{font-family:'Press Start 2P',monospace;padding:14px 18px;border:4px solid var(--border);background:#fff;cursor:pointer}
+.btns{display:flex;gap:28px;justify-content:center;margin-top:24px;position:relative}
+.no{position:absolute}
+#tease{min-height:36px;margin-top:36px}
+.pixel{position:absolute;width:8px;height:8px}
+.heart{background:var(--p1)}
+.star{background:var(--p2)}
+.flower{background:var(--p3)}
+.teddy{position:absolute;bottom:14px;left:14px;width:48px;height:48px}
+.teddy div{position:absolute;background:#f6c1cf}
+.teddy .b{inset:0}
+.teddy .e{width:6px;height:6px;background:#333;top:16px}
+.teddy .l{left:12px}.teddy .r{right:12px}
+</style>
+</head>
+<body>
+<div id="app">
+<div class="panel"><div id="count" class="center">
+<div class="big">COUNTDOWN</div>
+<div id="timer" class="huge">01:00</div>
+</div><div id="hny" class="center hidden">
+<div class="big">
+HAPPY NEW YEAR 2026 DIVAAA<br><br>
+I WOULD'VE WISHED YOU HAVE AN AESTHETIC YEAR AHEAD<br>
+BUT I HIGHLY DOUBT YOU NEED THAT WISH<br>
+SINCE I'M ALREADY IN YOUR LIFE :P
+</div>
+</div><div id="q1" class="center hidden">
+<div class="big">Wanna know the three best things happened to you last year?</div>
+<div class="btns">
+<button id="q1y">YES</button>
+<button id="q1n" class="no">NO</button>
+</div>
+</div><div id="list" class="center hidden">
+<div class="big">HERE ARE THE THREE BEST THINGS HAPPENED TO YOU IN 2025</div>
+<div class="small">1. Me</div>
+<div class="small">2. The girl who sent you this</div>
+<div class="small">3. The girl who made this :p</div>
+<button id="go">PROCEED</button>
+</div><div id="renew" class="center hidden">
+<div class="big">Renew our friendship for 2026</div>
+<div id="tease" class="small"></div>
+<div class="btns">
+<button id="ry">YES</button>
+<button id="rn" class="no">NO</button>
+</div>
+</div><div id="final" class="center hidden">
+<div class="big">YOU AREN'T GOING ANYWHERE POOKIE :P</div>
+<div class="small">YOU CAN'T ESCAPE ME HAHAHAHAHHA &lt;33</div>
+</div><div class="teddy"><div class="b"></div><div class="e l"></div><div class="e r"></div></div></div>
+</div><script>
+const screens=id=>document.querySelectorAll('.center').forEach(s=>s.classList.add('hidden'))||document.getElementById(id).classList.remove('hidden');
+
+// GUARANTEED AUTO COUNTDOWN
+let t=60;const timer=document.getElementById('timer');
+(function tick(){
+ const m=String(Math.floor(t/60)).padStart(2,'0');
+ const s=String(t%60).padStart(2,'0');
+ timer.textContent=`${m}:${s}`;
+ if(t--<=0){burst();screens('hny');setTimeout(()=>screens('q1'),2600);return;}
+ setTimeout(tick,1000);
+})();
+
+function burst(){for(let i=0;i<90;i++){const p=document.createElement('div');p.className='pixel '+['heart','star','flower'][i%3];p.style.left=Math.random()*100+'%';p.style.top=Math.random()*100+'%';document.querySelector('.panel').appendChild(p);setTimeout(()=>p.remove(),1800)}}
+
+// Q1
+const q1n=document.getElementById('q1n');move(q1n);
+document.getElementById('q1y').onclick=()=>{burst();screens('list')};
+q1n.onclick=()=>move(q1n);
+
+// Renew
+const rn=document.getElementById('rn');const ry=document.getElementById('ry');const tease=document.getElementById('tease');
+const lines=['tap yes loser','i know you want me loser','baby just say yes','dont be shy pookie','i knowwww you want me'];let c=0;
+move(rn);
+rn.onclick=()=>{tease.textContent=lines[c];ry.style.transform=`scale(${1+0.15*(c+1)})`;move(rn);if(++c>=5)rn.style.display='none'};
+ry.onclick=()=>{burst();screens('final')};
+
+document.getElementById('go').onclick=()=>screens('renew');
+
+function move(b){const p=document.querySelector('.panel');b.style.left=Math.random()*(p.clientWidth-90)+'px';b.style.top=Math.random()*(p.clientHeight-90)+'px'}
+</script></body>
+</html>
